@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kairo &amp; Dahab</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kairo &amp; Dahab"><meta name="theme-color" content="#F2F2F7">
+<link rel="apple-touch-icon" href="symbol.png"><link rel="icon" href="symbol.png">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;align-content:center;background:#F2F2F7;color:#0A0A0B;font:400 17px/1.55 -apple-system,system-ui,sans-serif;padding:32px max(24px,env(safe-area-inset-left))}
+main{max-width:34em;margin:0 auto;width:100%}h1{font-size:24px;line-height:1.25;font-weight:600;margin:0 0 10px}p{margin:0 0 16px}ol{padding-left:1.3em;margin:0 0 22px}li{margin-bottom:8px}button,input{font:inherit;min-height:48px;border-radius:24px;border:1px solid #C9C6D2;background:#fff;color:inherit;padding:0 20px}button{font-weight:500;cursor:pointer;margin:0 8px 8px 0}.voll{background:#0A0A0B;color:#fff;border-color:#0A0A0B}input{width:100%;font-size:16px;margin-bottom:12px}:focus-visible{outline:3px solid #0071e3;outline-offset:2px}[hidden]{display:none}
+progress{width:100%;height:8px;accent-color:#0A0A0B}
+</style>
+</head>
+<body>
+<main>
+<section id="laden"><h1>Der Reisebegleiter wird geladen</h1><p id="stand">Einen Moment.</p><progress id="balken" max="1" value="0"></progress></section>
+<section id="einrichten" hidden><h1>Für unterwegs einrichten</h1><ol><li>Tippe unten oder oben in Safari auf Teilen.</li><li>Wähle „Zum Home-Bildschirm“.</li><li>Öffne ihn vom Home-Bildschirm, solange du Internet hast, und warte, bis er fertig geladen ist (rund 30 MB).</li></ol><p>Danach geht es ohne Internet. Abgehakte To-dos und Ausgaben bleiben auf diesem Gerät.</p><button class="voll" id="hier">Erst einmal hier ansehen</button><button id="kopie">Schlüssel kopieren</button><p id="kopiert" role="status"></p></section>
+<section id="fragen" hidden><h1>Schlüssel einfügen</h1><p>Öffne in Safari noch einmal den Link aus Claude, tippe dort auf „Schlüssel kopieren“ und füge ihn hier ein.</p><input id="eingabe" aria-label="Schlüssel" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="voll" id="weiter">Weiter</button><p id="falsch" role="alert"></p></section>
+</main>
+<script src="laden.js"></script>
+</body>
+</html>
