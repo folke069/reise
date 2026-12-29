@@ -1,5 +1,5 @@
 // Legt die Fisch-App komplett aufs Gerät und bedient sie von dort. Gilt nur für fische/.
-const LAGER = 'fische-11ed940d13', TEILE = ["./", "index.html", "fische.js", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
+const LAGER = 'fische-c99c6c09f3', TEILE = ["./", "index.html", "fische.js", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
 // Bilder legt die Seite selbst beim ersten Öffnen ab, unter fischbilder-…
 const bildAus = async (q) => { if (!q.url.includes('/img/')) return null; for (const k of (await caches.keys()).filter((k) => k.startsWith('fischbilder-'))) { const r = await (await caches.open(k)).match(q, { ignoreSearch: true }); if (r) return r; } return null; };
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(LAGER).then((c) => c.addAll(TEILE.map((u) => new Request(u, { cache: 'reload' }))))); });

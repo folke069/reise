@@ -21,7 +21,7 @@ input{-webkit-user-select:text;user-select:text}:focus-visible{outline:3px solid
 .view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;visibility:hidden;opacity:0;transition:opacity .2s;padding:calc(var(--so) + 18px) 0 calc(var(--su) + 112px);scrollbar-width:none}.view::-webkit-scrollbar{display:none}
 .view.an{visibility:visible;opacity:1}.w{max-width:900px;margin-inline:auto;padding-inline:16px}
 .gross{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.02em}
-.falter{--h:44;--s:90%}.doktor{--h:212;--s:80%}.lipp{--h:158;--s:50%}.barsch{--h:8;--s:78%}.klein{--h:26;--s:92%}.druck{--h:186;--s:52%}.gift{--h:345;--s:62%}.gross-g{--h:262;--s:45%}
+.falter{--h:44;--s:90%}.doktor{--h:212;--s:80%}.lipp{--h:158;--s:50%}.barsch{--h:8;--s:78%}.klein{--h:26;--s:92%}.druck{--h:186;--s:52%}.gift{--h:345;--s:62%}.meer{--h:172;--s:42%}.gross-g{--h:262;--s:45%}
 .ton{background:light-dark(hsl(var(--h) var(--s) 90%),hsl(var(--h) calc(var(--s)*.38) 21%))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -52,11 +52,11 @@ input{-webkit-user-select:text;user-select:text}:focus-visible{outline:3px solid
 <main class="view an" id="v-fische" aria-label="Fische">
 <div class="w"><div class="kopf"><div><h1 class="gross">Fische in Dahab</h1><p id="stand"></p></div><div class="ring" id="ring" role="img"><svg viewBox="0 0 54 54" aria-hidden="true"><circle class="a" cx="27" cy="27" r="23"/><circle class="b" cx="27" cy="27" r="23" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><b id="zahl">0</b></div></div>
 </div>
-<div class="such"><div class="w"><label class="feld glas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="suche" type="search" placeholder="Name, Farbe oder Merkmal" aria-label="Fische suchen" autocomplete="off" enterkeyhint="search"></label></div></div>
-<div class="chips" id="chips"><button data-f="alle" aria-pressed="true">Alle</button><button data-f="leicht" aria-pressed="false">Leicht zu finden</button><button data-f="offen" aria-pressed="false">Noch gesucht</button><button data-f="da" aria-pressed="false">Gesehen</button><button data-f="gift" aria-pressed="false">Vorsicht</button></div>
+<div class="such"><div class="w"><label class="feld glas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="suche" type="search" placeholder="Name, Farbe oder Merkmal" aria-label="Tiere suchen" autocomplete="off" enterkeyhint="search"></label></div></div>
+<div class="chips" id="chips"><button data-f="alle" aria-pressed="true">Alle</button><button data-f="leicht" aria-pressed="false">Leicht zu finden</button><button data-f="meer" aria-pressed="false">Andere Tiere</button><button data-f="offen" aria-pressed="false">Noch gesucht</button><button data-f="da" aria-pressed="false">Gesehen</button><button data-f="gift" aria-pressed="false">Vorsicht</button></div>
 <div class="farben" id="farben" role="group" aria-label="Nach Farbe filtern"></div>
 <div class="w" id="tafeln"></div>
-<div class="w"><p class="fuss" id="sicher" style="margin-top:30px"></p><p class="fuss">Bilder: überwiegend Andrew Garrett’s „Fische der Südsee“ (Hamburg, 1873 bis 1910) und „Fishes of Zanzibar“ (London, 1866), dazu einzelne Tafeln von Bloch, Rüppell und anderen. Gemeinfrei, über Internet Archive und Wikimedia Commons. Freigestellt, im Ton angeglichen. Napoleon, Barrakuda, Krokodilfisch, Steinfisch, Blauer Segelflosser und Masken-Falterfisch sind nachkoloriert.</p></div>
+<div class="w"><p class="fuss" id="sicher" style="margin-top:30px"></p><p class="fuss">Bilder: überwiegend Andrew Garrett’s „Fische der Südsee“ (Hamburg, 1873 bis 1910) und „Fishes of Zanzibar“ (London, 1866), dazu einzelne Tafeln von Bloch, Rüppell und anderen. Gemeinfrei, über Internet Archive und Wikimedia Commons. Freigestellt, im Ton angeglichen. Napoleon, Barrakuda, Krokodilfisch, Steinfisch, Blauer Segelflosser und Masken-Falterfisch sowie einige Meerestiere sind nachkoloriert, der Diademseeigel ist gezeichnet. Meerestiere: Iconographia Zoologica (Universität Amsterdam), Saville-Kent 1893, Haeckel 1904, Vérany, Merculiano und andere.</p></div>
 </main>
 
 <style>
@@ -67,7 +67,8 @@ input{-webkit-user-select:text;user-select:text}:focus-visible{outline:3px solid
 .becken{position:absolute;inset:0;overflow:hidden}.rk{position:absolute;z-index:4;left:0;right:0;top:calc(var(--so) + 18px);pointer-events:none}.rk p{font-size:17px;margin-top:4px;max-width:30ch;font-weight:500}
 .schw{position:absolute;left:0;padding:8px;animation:hin var(--d) linear infinite;animation-delay:var(--v)}.schw span{display:block;animation:dreh var(--d) step-end infinite;animation-delay:var(--v)}.schw img{display:block;width:100%;transform:scaleX(var(--b));filter:drop-shadow(0 8px 10px rgba(2,20,40,.35))}.schw em{display:block;animation:auf 3.4s ease-in-out infinite alternate}
 @keyframes hin{0%{transform:translateX(-45vw)}50%{transform:translateX(105vw)}100%{transform:translateX(-45vw)}}@keyframes dreh{50%{transform:scaleX(-1)}100%{transform:none}}@keyframes auf{to{transform:translateY(12px)}}
-.schatten{position:absolute;opacity:.2;filter:brightness(0);pointer-events:none}@media (prefers-reduced-motion:reduce){.schw{left:var(--x)}}
+.sitzt{position:absolute;padding:4px}.sitzt img{display:block;width:100%;filter:drop-shadow(0 5px 5px rgba(2,20,40,.35))}
+#koralle{z-index:0}#becken{z-index:1}.schatten{position:absolute;opacity:.2;filter:brightness(0);pointer-events:none}@media (prefers-reduced-motion:reduce){.schw{left:var(--x)}}
 </style>
 <main class="view" id="v-riff" aria-label="Mein Riff"><div class="strahl"></div><div class="becken" id="becken"></div><svg id="koralle" aria-hidden="true"></svg><div class="rk"><div class="w"><h2 class="gross">Mein Riff</h2><p id="rtext"></p></div></div></main>
 
@@ -103,9 +104,9 @@ input{-webkit-user-select:text;user-select:text}:focus-visible{outline:3px solid
 .lade h2{font-size:24px;letter-spacing:-.02em}.lade p{font-size:16px;font-weight:500;max-width:30ch;font-variant-numeric:tabular-nums}.balken{width:min(64vw,260px);height:8px;border-radius:4px;background:rgba(255,255,255,.28);overflow:hidden;margin:8px 0 4px}.balken i{display:block;height:100%;width:0;border-radius:4px;background:#fff;transition:width .25s}
 .lade button{min-height:48px;border-radius:24px;padding:0 24px;background:#fff;color:#0A4F8A;font-weight:600;margin-top:10px}
 </style>
-<div class="lade" id="lade" role="status"><img src="img/pfauen.webp" alt="" width="230" height="165"><h2 id="l-t">Die Fische kommen angeschwommen</h2><div class="balken"><i id="l-b"></i></div><p id="l-p">Einen Moment</p><button id="l-k" hidden>Trotzdem öffnen</button></div>
+<div class="lade" id="lade" role="status"><img src="img/pfauen.webp" alt="" width="230" height="165"><h2 id="l-t">Die Tiere kommen angeschwommen</h2><div class="balken"><i id="l-b"></i></div><p id="l-p">Einen Moment</p><button id="l-k" hidden>Trotzdem öffnen</button></div>
 <nav class="leiste glas" id="leiste" aria-label="Bereiche">
-<button data-v="fische" aria-current="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 9-6 13-2l5-3v10l-5-3c-4 4-10 3-13-2z"/><path d="M7.500 11h.01"/></svg>Fische</button>
+<button data-v="fische" aria-current="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 9-6 13-2l5-3v10l-5-3c-4 4-10 3-13-2z"/><path d="M7.500 11h.01"/></svg>Tiere</button>
 <button data-v="riff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8c2.500 0 2.500 2 5 2s2.500-2 5-2 2.500 2 5 2 2.500-2 5-2M2 15c2.500 0 2.500 2 5 2s2.500-2 5-2 2.500 2 5 2 2.500-2 5-2"/></svg>Mein Riff</button>
 </nav>
 <div class="blende" id="blende"></div>
@@ -114,17 +115,17 @@ input{-webkit-user-select:text;user-select:text}:focus-visible{outline:3px solid
 <div class="warn" id="k-w"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 17H2zM12 10v4M12 17h.01"/></svg><p></p></div>
 <section class="gef" id="k-gf" aria-label="Gefahr"><header><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 17H2zM12 10v4M12 17h.01"/></svg><div><b id="g-a"></b><span id="g-s"></span></div><span class="stufe" id="g-p" aria-hidden="true"></span></header>
 <dl class="wg"><dt>Wo</dt><dd id="g-w"></dd><dt>Warum</dt><dd id="g-v"></dd></dl></section>
-<dl class="werte"><div><dt>Länge</dt><dd id="k-g"></dd></div><div><dt>Chance</dt><dd id="k-h"></dd></div><div><dt>Tiefe</dt><dd id="k-ti"></dd></div><div><dt>Unterwegs</dt><dd id="k-ak"></dd></div></dl>
-<div class="abs"><h3>Daran erkennst du ihn</h3><p id="k-er"></p></div><div class="abs"><h3>Hier findest du ihn</h3><p id="k-wo"></p></div><div class="abs wuss"><h3>Wusstest du?</h3><p id="k-wu"></p></div><div class="abs"><h3>Das frisst er</h3><p id="k-fr"></p></div>
+<dl class="werte"><div><dt>Größe</dt><dd id="k-g"></dd></div><div><dt>Chance</dt><dd id="k-h"></dd></div><div><dt>Tiefe</dt><dd id="k-ti"></dd></div><div><dt>Unterwegs</dt><dd id="k-ak"></dd></div></dl>
+<div class="abs"><h3>Merkmale</h3><p id="k-er"></p></div><div class="abs"><h3>Fundort</h3><p id="k-wo"></p></div><div class="abs wuss"><h3>Wusstest du?</h3><p id="k-wu"></p></div><div class="abs"><h3>Futter</h3><p id="k-fr"></p></div>
 <div class="abs"><h3>Größenvergleich</h3><div class="mass" id="k-m"></div></div>
-<div class="abs"><h3>Wo hast du ihn gesehen?</h3><div class="orte" id="orte"></div></div><p class="fuss" id="k-v" style="margin-top:0"></p></div></div>
+<div class="abs"><h3>Wo gesehen?</h3><div class="orte" id="orte"></div></div><p class="fuss" id="k-v" style="margin-top:0"></p></div></div>
 <div class="unten"><button class="knopf haupt" id="k-ja"></button><button class="zurueck glas" id="k-weg" aria-label="Doch nicht gesehen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6v1"/></svg></button></div></section>
 
 <script src="fische.js"></script>
 <script>
 {
 const F=FISCHE,ZAHL=F.length,ORTE=['Hausriff','Lighthouse','Eel Garden','The Islands','Blue Hole','Woanders'],CHANCE=['','selten','manchmal','oft'];
-const RANG=[[0,'Landratte'],[1,'Schnorchler'],[8,'Riffkenner'],[18,'Fischforscher'],[32,'Riffprofi'],[48,'Riffmeister'],[ZAHL,'Meister des Riffs']];
+const RANG=[[0,'Landratte'],[1,'Schnorchler'],[8,'Riffkenner'],[20,'Riffforscher'],[40,'Riffprofi'],[60,'Riffmeister'],[ZAHL,'Meister des Riffs']];
 const $=i=>document.getElementById(i),KEY='fische-dahab-1';
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const HAK='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
@@ -140,16 +141,17 @@ const bild=(f,c)=>{const i=el('img',c);i.src='img/'+f.id+'.webp';i.alt=f.n;i.dra
 function kachel(f){const k=el('button','kachel'),q=el('span','ton '+ton(f)),t=el('span','t'),b=bild(f);b.loading='lazy';b.alt='';q.append(b);t.append(el('strong','',f.n),f.g>0?el('small','g',(da(f.id)?'Gesehen · ':'')+GEFAHR[f.id][0]):el('small','',da(f.id)?'Gesehen am '+kurz(S.f[f.id].d):'Chance: '+CHANCE[f.h]));k.append(q,t);
 if(da(f.id)){const h=el('span','haken'+(neu===f.id?' neu':''));h.innerHTML=HAK;k.append(h);k.setAttribute('aria-label',f.n+', gesehen')}k.onclick=()=>zeig(f);return k}
 function tafeln(){const z=$('tafeln'),s=$('suche').value.trim().toLowerCase();z.replaceChildren();
-const passt=f=>(filter==='alle'||(filter==='leicht'&&f.h===3)||(filter==='offen'&&!da(f.id))||(filter==='da'&&da(f.id))||(filter==='gift'&&f.g>0))&&[...farbe].every(c=>FARBE[f.id].includes(c))&&(!s||s.split(/\s+/).every(w=>(f.n+' '+f.l+' '+(GEFAHR[f.id]?GEFAHR[f.id][0]+' gefährlich ':'')+f.er+' '+f.wo+' '+GRUPPEN[f.gr]).toLowerCase().includes(w)));
+const passt=f=>(filter==='alle'||(filter==='leicht'&&f.h===3)||(filter==='offen'&&!da(f.id))||(filter==='da'&&da(f.id))||(filter==='gift'&&f.g>0)||(filter==='meer'&&f.gr==='meer'))&&[...farbe].every(c=>FARBE[f.id].includes(c))&&(!s||s.split(/\s+/).every(w=>(f.n+' '+f.l+' '+(GEFAHR[f.id]?GEFAHR[f.id][0]+' gefährlich ':'')+f.er+' '+f.wo+' '+GRUPPEN[f.gr]).toLowerCase().includes(w)));
 let n=0;for(const g in GRUPPEN){const l=F.filter(f=>f.gr===g&&passt(f));if(!l.length)continue;n+=l.length;const a=el('div','abt'),all=F.filter(f=>f.gr===g);a.append(el('h2','',GRUPPEN[g]),el('span','',all.filter(f=>da(f.id)).length+' von '+all.length));const r=el('div','gitter');r.append(...l.map(kachel));z.append(a,r)}
-if(!n)z.append(el('p','leer',farbe.size?'Kein Fisch mit dieser Auswahl. Tippe eine Farbe noch einmal an, um sie abzuwählen.':s?'Kein Fisch gefunden. Versuch es mit einer Farbe, zum Beispiel „gelb“.':filter==='da'?'Noch kein Fisch abgehakt. Ab ins Wasser!':filter==='offen'?'Du hast alle gefunden!':'Hier ist nichts.'))}
-function kopf(){const n=anz();document.querySelectorAll('.ring .b').forEach(c=>{c.style.strokeDashoffset=144.5*(1-n/ZAHL);c.style.opacity=n?1:0});$('zahl').textContent=n;$('ring').setAttribute('aria-label',n+' von '+ZAHL+' Fischen gesehen');$('stand').textContent=n+' von '+ZAHL+' gesehen · '+rang(n);
+if(!n)z.append(el('p','leer',farbe.size?'Kein Tier mit dieser Auswahl. Tippe eine Farbe noch einmal an, um sie abzuwählen.':s?'Kein Tier gefunden. Versuch es mit einer Farbe, zum Beispiel „gelb“.':filter==='da'?'Noch nichts abgehakt. Ab ins Wasser!':filter==='offen'?'Du hast alle gefunden!':'Hier ist nichts.'))}
+function kopf(){const n=anz();document.querySelectorAll('.ring .b').forEach(c=>{c.style.strokeDashoffset=144.5*(1-n/ZAHL);c.style.opacity=n?1:0});$('zahl').textContent=n;$('ring').setAttribute('aria-label',n+' von '+ZAHL+' Tieren gesehen');$('stand').textContent=n+' von '+ZAHL+' gesehen · '+rang(n);
 $('sicher').textContent=sync?'Deine Funde sind auf diesem Gerät und in diesem Claude-Konto gesichert.':'Deine Funde sind auf diesem Gerät gespeichert.'+(offline?' Die App läuft auch ohne Internet.':' Für unterwegs wird noch geladen, bleib kurz online.')}
-function riff(){const b=$('becken');b.replaceChildren();const h=b.clientHeight||innerHeight,w=b.clientWidth||innerWidth,oben=132,raum=h-oben-250,G=f=>Math.min((.17+Math.min(.33,Math.sqrt(f.cm)/38))*w,(.17+Math.min(.33,Math.sqrt(f.cm)/38))*620);
-const ges=F.filter(f=>da(f.id)).sort((a,c)=>(S.f[c.id].z||0)-(S.f[a.id].z||0)).slice(0,22),off=F.filter(f=>!da(f.id)&&f.id!=='nadel').filter((f,i)=>i%4===0).slice(0,Math.max(0,14-ges.length/2));
+function riff(){let sitz=0;const b=$('becken');b.replaceChildren();const h=b.clientHeight||innerHeight,w=b.clientWidth||innerWidth,oben=132,raum=h-oben-250,G=f=>Math.min((.17+Math.min(.33,Math.sqrt(f.cm)/38))*w,(.17+Math.min(.33,Math.sqrt(f.cm)/38))*620);
+const ges=F.filter(f=>da(f.id)).sort((a,c)=>(S.f[c.id].z||0)-(S.f[a.id].z||0)).slice(0,22),off=F.filter(f=>!da(f.id)&&f.id!=='nadel'&&!BODEN.includes(f.id)).filter((f,i)=>i%4===0).slice(0,Math.max(0,14-ges.length/2));
 off.forEach((f,i)=>{const s=bild(f,'schatten');s.alt='';s.style.cssText=`width:${G(f)*.55}px;left:${(i*37)%80}%;top:${oben+((i*5)%14)/13*raum}px`;b.append(s)});
-ges.forEach((f,i)=>{const k=el('button','schw'),s=el('span'),m=el('em');k.setAttribute('aria-label',f.n);const d=26+(i*11)%22;k.style.cssText=`width:${G(f)}px;top:${oben+((i*7)%22)/21*raum}px;--d:${d}s;--v:-${(i*17)%d}s;--b:${f.b};--x:${(i*31)%64}%`;m.append(bild(f));s.append(m);k.append(s);k.onclick=()=>zeig(f);b.append(k)});
-const n=anz();$('rtext').textContent=n===0?'Noch sind hier nur Schatten. Hak einen Fisch ab, dann schwimmt er hier.':n===1?'Ein Fisch schwimmt schon hier.':n>22?`${n} Fische hast du gefunden. Die letzten 22 schwimmen hier.`:`${n} Fische schwimmen schon hier.`}
+ges.forEach((f,i)=>{const k=el('button','schw'),s=el('span'),m=el('em');k.setAttribute('aria-label',f.n);if(BODEN.includes(f.id)){const j=sitz++,gg=Math.min(G(f)*.72,120);k.className='sitzt';k.style.cssText=`width:${gg}px;left:${4+(j*31)%78}%;bottom:calc(var(--su)*.6 + ${74+(j*17)%30}px)`;k.append(bild(f));k.onclick=()=>zeig(f);b.append(k);return}
+const d=26+(i*11)%22;k.style.cssText=`width:${G(f)}px;top:${oben+((i*7)%22)/21*raum}px;--d:${d}s;--v:-${(i*17)%d}s;--b:${f.b};--x:${(i*31)%64}%`;m.append(bild(f));s.append(m);k.append(s);k.onclick=()=>zeig(f);b.append(k)});
+const n=anz();$('rtext').textContent=n===0?'Noch sind hier nur Schatten. Hak ein Tier ab, dann taucht es hier auf.':n===1?'Ein Tier wohnt schon hier.':n>22?`${n} Tiere hast du gefunden. Die letzten 22 sind hier.`:`${n} Tiere wohnen schon hier.`}
 function alles(){kopf();tafeln();riff();neu=null}
 const koralle=()=>{const s=$('koralle'),w=s.clientWidth||360,h=s.clientHeight||700;let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;const L=[[],[],[],[]];
 const ast=(x,y,a,l,d,k)=>{const X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;L[k].push([x,y,X,Y,d]);if(d>1){ast(X,Y,a-.25-R()*.4,l*(.7+R()*.15),d-1,k);ast(X,Y,a+.25+R()*.4,l*(.7+R()*.15),d-1,k)}};
@@ -170,7 +172,7 @@ function zeig(f){offen=f;zurueck=document.activeElement;$('k-t').className='bild
 $('k-g').textContent=f.id==='rochen'?'35 cm breit':'bis '+(f.cm>=100?(f.cm/100).toLocaleString('de-DE')+' m':f.cm+' cm');const h=$('k-h');h.textContent=CHANCE[f.h];const p=el('span','punkte');for(let i=1;i<4;i++)p.append(el('i',i<=f.h?'v':''));h.append(p);$('k-ti').textContent=f.ti;$('k-ak').textContent=f.ak;
 $('k-er').textContent=f.er;$('k-wo').textContent=f.wo;$('k-wu').textContent=f.wu;$('k-fr').textContent=f.fr[0].toUpperCase()+f.fr.slice(1)+'.';
 const v=f.cm<=60?['Schwimmflosse',50]:['Erwachsener',180],mx=Math.max(f.cm,v[1]);$('k-m').replaceChildren(...[[f.n,f.cm],v].map(([t,c])=>{const d=el('div'),i=el('i');i.style.width=c/mx*100+'%';d.append(el('span','',t+', '+(c>=100?(c/100).toLocaleString('de-DE')+' m':c+' cm')),i);return d}));
-$('k-v').textContent=f.v?'Das alte Bild zeigt einen nahen Verwandten. Im Roten Meer kann der Fisch etwas anders aussehen.':'';$('k-v').hidden=!f.v;
+$('k-v').textContent=f.v?'Das alte Bild zeigt einen nahen Verwandten. Im Roten Meer kann das Tier etwas anders aussehen.':'';$('k-v').hidden=!f.v;
 if(da(f.id)&&S.f[f.id].o)ort=S.f[f.id].o;knoepfe();I.scrollTop=0;B.inert=false;B.classList.add('an');$('blende').classList.add('an');$('k-x').focus({preventScroll:true})}
 function knoepfe(){const j=da(offen.id);$('k-ja').textContent=j?'Gesehen am '+kurz(S.f[offen.id].d):'Gesehen!';$('k-ja').classList.toggle('da',j);$('k-weg').hidden=!j;$('orte').replaceChildren(...ORTE.map(o=>{const b=el('button','',o);b.setAttribute('aria-pressed',o===ort);b.onclick=()=>{ort=o;if(da(offen.id)){S.f[offen.id]={...S.f[offen.id],o,t:Date.now()};sichern()}knoepfe()};return b}))}
 function zu(){B.style.transform='';B.classList.remove('an','zieht');$('blende').classList.remove('an');B.inert=true;if(zurueck&&zurueck.isConnected)zurueck.focus({preventScroll:true})}
@@ -187,12 +189,13 @@ $('leiste').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=
 $('v-fische').addEventListener('scroll',e=>{const v=e.target;v.classList.toggle('oben',v.scrollTop>66)},{passive:true});
 let bt;addEventListener('resize',()=>{clearTimeout(bt);bt=setTimeout(()=>{koralle();riff()},200)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)kopf()});
 koralle();alles();
+const VORHER='fischbilder-70f22ce2';
 /* Beim ersten Öffnen alle Bilder laden, mit Cache wo erlaubt, sonst in den Arbeitsspeicher */
-const BILDER='70f22ce2',halten=[];
+const BILDER='cd463f66',halten=[];
 async function laden(){const L=$('lade'),zeit=setTimeout(()=>{$('l-k').hidden=false},15000);let c=null,n=0,fehl=0;$('l-k').onclick=()=>L.classList.add('weg');
 try{c=window.caches?await caches.open('fischbilder-'+BILDER):null}catch(e){}
 const st=()=>{$('l-b').style.width=n/ZAHL*100+'%';$('l-p').textContent=n+' von '+ZAHL+' Bildern geladen'};
-let offenL=F.map(f=>'img/'+f.id+'.webp');if(c){const da=await Promise.all(offenL.map(u=>c.match(u).catch(()=>null)));offenL=offenL.filter((u,i)=>!da[i]);n=ZAHL-offenL.length;if(!offenL.length){clearTimeout(zeit);L.remove();return true}}
+let offenL=F.map(f=>'img/'+f.id+'.webp');if(c){try{if((await caches.keys()).includes(VORHER)&&VORHER!=='fischbilder-'+BILDER){const v=await caches.open(VORHER);for(const u of offenL)if(!(await c.match(u))){const x=await v.match(u);if(x)await c.put(u,x)}}}catch(e){}const da=await Promise.all(offenL.map(u=>c.match(u).catch(()=>null)));offenL=offenL.filter((u,i)=>!da[i]);n=ZAHL-offenL.length;if(!offenL.length){clearTimeout(zeit);L.remove();return true}}
 st();const einer=async()=>{while(offenL.length){const u=offenL.shift();let ok=false;for(let v=0;v<3&&!ok;v++){try{if(c){const r=await fetch(u,{cache:'reload'});if(r.ok){await c.put(u,r);ok=true}}else{const i=new Image();i.src=u;await i.decode();halten.push(i);ok=true}}catch(e){await new Promise(r=>setTimeout(r,700))}}if(ok){n++;st()}else fehl++}};
 await Promise.all([1,2,3,4,5,6].map(einer));clearTimeout(zeit);
 if(fehl){$('l-t').textContent='Es fehlen noch Bilder';$('l-p').textContent=n+' von '+ZAHL+' geladen. Geh ins WLAN und öffne die App noch einmal.';$('l-k').hidden=false;return false}
