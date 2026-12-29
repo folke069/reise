@@ -30,17 +30,10 @@ input{-webkit-user-select:text;user-select:text}:focus-visible{outline:3px solid
 
 <style>
 .kopf{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
-.kopf p{font-size:13px;font-weight:600;color:var(--mute)}
+.kopf p{font-size:15px;font-weight:500;color:var(--mute);margin-top:3px}
 .ring{position:relative;width:54px;height:54px;flex:none}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:6;stroke-linecap:round}.ring .a{stroke:var(--fill)}.ring .b{stroke:light-dark(#0A84FF,#3B9BFF);transition:stroke-dashoffset .8s var(--feder)}
 .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;font-weight:700}
-.tag{position:relative;display:block;width:100%;height:clamp(300px,82vw,380px);border-radius:26px;overflow:hidden;color:#fff;background:linear-gradient(170deg,#1FA2C9,#0B5C93 52%,#0A2F5E);transition:transform .3s var(--feder)}
-.tag:active,.kachel:active{transform:scale(.97)}
-.tag img{position:absolute;inset:44px 0 112px;margin:auto;max-width:80%;max-height:calc(100% - 156px);filter:drop-shadow(0 16px 22px rgba(3,24,46,.45));animation:wipp 4s ease-in-out infinite alternate}
-.tag .o{position:absolute;left:20px;top:18px;font-size:15px;font-weight:600;color:rgba(255,255,255,.88)}.tag .u{position:absolute;left:20px;right:20px;bottom:18px;display:flex;align-items:flex-end;gap:12px;justify-content:space-between}
-.tag strong{display:block;font-size:26px;line-height:1.12;letter-spacing:-.02em}.tag span.s{font-size:15px;color:rgba(255,255,255,.9)}
-.pille{flex:none;background:#fff;color:#0A4F8A;font-weight:600;font-size:15px;border-radius:99px;padding:8px 16px}
-@keyframes wipp{from{transform:translateY(-6px) rotate(-1deg)}to{transform:translateY(6px) rotate(1.2deg)}}
-.such{position:sticky;top:calc(var(--so)*-1 - 18px + var(--so) + 6px);z-index:5;margin-top:18px}.such::before{content:'';position:absolute;inset:-60px 0 -12px;z-index:-1;pointer-events:none;background:linear-gradient(var(--grund) 70%,transparent);opacity:0;transition:opacity .2s}.oben .such::before{opacity:1}
+.such{position:sticky;top:calc(var(--so)*-1 - 18px + var(--so) + 6px);z-index:5;margin-top:4px}.such::before{content:'';position:absolute;inset:-60px 0 -12px;z-index:-1;pointer-events:none;background:linear-gradient(var(--grund) 70%,transparent);opacity:0;transition:opacity .2s}.oben .such::before{opacity:1}
 .feld{display:flex;align-items:center;gap:8px;height:46px;border-radius:23px;padding:0 14px}.feld .i{width:19px;height:19px;color:var(--mute);stroke-width:2.2}.feld input{flex:1;border:0;background:none;outline:0;height:100%;font-size:17px}.feld input::placeholder{color:var(--mute)}
 .feld:focus-within{outline:3px solid var(--blau)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 2px;scrollbar-width:none;max-width:900px;margin-inline:auto}.chips::-webkit-scrollbar{display:none}
@@ -55,11 +48,12 @@ input{-webkit-user-select:text;user-select:text}:focus-visible{outline:3px solid
 .leer{text-align:center;color:var(--mute);padding:44px 20px}
 </style>
 <main class="view an" id="v-fische" aria-label="Fische">
-<div class="w"><div class="kopf"><div><p id="datum"></p><h1 class="gross">Fische von Dahab</h1></div><div class="ring" id="ring" role="img"><svg viewBox="0 0 54 54" aria-hidden="true"><circle class="a" cx="27" cy="27" r="23"/><circle class="b" cx="27" cy="27" r="23" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><b id="zahl">0</b></div></div>
-<button class="tag" id="tag"><span class="o">Fisch des Tages</span><img id="t-b" alt=""><span class="u"><span><strong id="t-n"></strong><span class="s" id="t-s"></span></span><span class="pille">Ansehen</span></span></button></div>
+<div class="w"><div class="kopf"><div><h1 class="gross">Fische in Dahab</h1><p id="stand"></p></div><div class="ring" id="ring" role="img"><svg viewBox="0 0 54 54" aria-hidden="true"><circle class="a" cx="27" cy="27" r="23"/><circle class="b" cx="27" cy="27" r="23" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><b id="zahl">0</b></div></div>
+</div>
 <div class="such"><div class="w"><label class="feld glas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="suche" type="search" placeholder="Name, Farbe oder Merkmal" aria-label="Fische suchen" autocomplete="off" enterkeyhint="search"></label></div></div>
 <div class="chips" id="chips"><button data-f="alle" aria-pressed="true">Alle</button><button data-f="leicht" aria-pressed="false">Leicht zu finden</button><button data-f="offen" aria-pressed="false">Noch gesucht</button><button data-f="da" aria-pressed="false">Gesehen</button><button data-f="gift" aria-pressed="false">Vorsicht</button></div>
 <div class="w" id="tafeln"></div>
+<div class="w"><p class="fuss" id="sicher" style="margin-top:30px"></p><p class="fuss">Erste Hilfe nach UF Health, Healthdirect Australia, St John Ambulance und Divers Alert Network. Die Hinweise ersetzen keinen Arzt.</p><p class="fuss">Bilder: überwiegend Andrew Garrett’s „Fische der Südsee“ (Hamburg, 1873 bis 1910) und „Fishes of Zanzibar“ (London, 1866), dazu einzelne Tafeln von Bloch, Rüppell und anderen. Gemeinfrei, über Internet Archive und Wikimedia Commons. Freigestellt, im Ton angeglichen. Napoleon, Barrakuda, Krokodilfisch, Steinfisch, Blauer Segelflosser und Masken-Falterfisch sind nachkoloriert.</p></div>
 </main>
 
 <style>
@@ -75,35 +69,9 @@ input{-webkit-user-select:text;user-select:text}:focus-visible{outline:3px solid
 <main class="view" id="v-riff" aria-label="Mein Riff"><div class="strahl"></div><div class="becken" id="becken"></div><svg id="koralle" aria-hidden="true"></svg><div class="rk"><div class="w"><h2 class="gross">Mein Riff</h2><p id="rtext"></p></div></div></main>
 
 <style>
-.block{background:var(--card);border-radius:22px;overflow:hidden}
-.rang{display:flex;align-items:center;gap:16px;padding:18px;margin-top:14px}.rang .ring{width:84px;height:84px}.rang .ring b{font-size:24px}.rang strong{display:block;font-size:22px;letter-spacing:-.015em}.rang p{color:var(--mute);font-size:15px;margin-top:2px}
-.ub{font-size:22px;letter-spacing:-.015em;margin:28px 4px 10px}
-.zeile{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:8px 14px;position:relative}.zeile+.zeile::before,li+li>.zeile::before{content:"";position:absolute;left:86px;right:0;top:0;border-top:.5px solid var(--line)}
-.zeile .m{width:58px;height:48px;border-radius:12px;display:grid;place-items:center;padding:5px;flex:none}.zeile .m img{max-width:100%;max-height:38px}
-.zeile .t{flex:1}.zeile b{font-weight:600;display:block;line-height:1.25}.zeile small{color:var(--mute);font-size:15px}.zeile .weg{width:44px;height:44px;display:grid;place-items:center;color:var(--mute);flex:none}.zeile .weg .i{width:20px;height:20px;stroke-width:2.2}
-.nix{padding:20px 18px;color:var(--mute)}
-form{display:flex;gap:10px;margin-top:12px}form input{flex:1;height:50px;border:0;border-radius:16px;background:var(--card);padding:0 16px;font-size:17px}
-.knopf{min-height:50px;border-radius:25px;background:light-dark(#0068D6,#0A78E6);color:#fff;font-weight:600;padding:0 22px;text-align:center;transition:transform .2s,opacity .2s}.knopf:active{transform:scale(.97);opacity:.8}
-.regel{display:flex;gap:14px;padding:14px 16px;position:relative}.regel+.regel::before{content:"";position:absolute;left:58px;right:0;top:0;border-top:.5px solid var(--line)}.regel .i{width:28px;height:28px;color:var(--blau)}.regel b{display:block;font-weight:600}.regel span{color:var(--mute);font-size:15px}
 .fuss{font-size:13px;color:var(--mute);margin:12px 6px 0}
-</style>
-<main class="view" id="v-log" aria-label="Logbuch"><div class="w">
-<h2 class="gross">Logbuch</h2>
-<div class="block rang"><div class="ring" role="img" aria-label="Fortschritt"><svg viewBox="0 0 54 54" aria-hidden="true"><circle class="a" cx="27" cy="27" r="23"/><circle class="b" cx="27" cy="27" r="23" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><b id="zahl2">0</b></div><div><strong id="r-n"></strong><p id="r-t"></p></div></div>
-<h3 class="ub">Gesehen</h3><ul class="block" id="liste"></ul>
-<h3 class="ub">Eigene Entdeckungen</h3><ul class="block" id="eigene"></ul>
-<form id="form"><input id="neu" maxlength="60" placeholder="Zum Beispiel ein Oktopus" aria-label="Eigene Entdeckung" autocomplete="off" enterkeyhint="done"><button class="knopf">Eintragen</button></form>
-<h3 class="ub">Riffregeln</h3><div class="block">
-<div class="regel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><div><b>Nur schauen, nie anfassen</b><span>Manche Fische sind giftig, und Korallen sind lebende Tiere.</span></div></div>
-<div class="regel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 17H2zM12 10v4M12 17h.01"/></svg><div><b>Nie aufs Riff stellen</b><span>Der Steinfisch sieht aus wie ein Stein. Trag Badeschuhe und nimm nur die üblichen Einstiege.</span></div></div>
-<div class="regel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2 20c0-4 2.600-6 6-6s6 2 6 6M15 14.500c3.500-.8 6 1.200 6 4.500"/></svg><div><b>Nie allein ins Wasser</b><span>Bleib immer in der Nähe von einem Erwachsenen.</span></div></div>
-<div class="regel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="10"/></svg><div><b>Gestochen oder gebissen?</b><span>Sofort raus und einem Erwachsenen Bescheid sagen. Die Stelle in heißes Wasser halten, ohne sich zu verbrühen, und zum Arzt.</span></div></div></div>
-<p class="fuss" id="sicher"></p>
-<p class="fuss">Bilder: überwiegend Andrew Garrett’s „Fische der Südsee“ (Hamburg, 1873 bis 1910) und „Fishes of Zanzibar“ (London, 1866), dazu einzelne Tafeln von Bloch, Rüppell und anderen. Gemeinfrei, über Internet Archive und Wikimedia Commons. Freigestellt, im Ton angeglichen. Napoleon, Barrakuda, Krokodilfisch, Steinfisch, Blauer Segelflosser und Masken-Falterfisch sind nachkoloriert.</p>
-</div></main>
-
-<style>
-.leiste{position:absolute;z-index:10;left:16px;right:16px;bottom:calc(var(--su)*.6 + 12px);max-width:400px;margin:auto;display:flex;padding:4px;border-radius:33px}
+.knopf{min-height:50px;border-radius:25px;background:light-dark(#0068D6,#0A78E6);color:#fff;font-weight:600;padding:0 22px;text-align:center;transition:transform .2s,opacity .2s}.knopf:active{transform:scale(.97);opacity:.8}
+.leiste{position:absolute;z-index:10;left:16px;right:16px;bottom:calc(var(--su)*.6 + 12px);max-width:270px;margin:auto;display:flex;padding:4px;border-radius:33px}
 .leiste button{flex:1;min-height:56px;border-radius:29px;display:grid;justify-items:center;align-content:center;gap:1px;font-size:11px;font-weight:600;transition:background .25s}.leiste button[aria-current=true]{color:var(--blau);background:var(--fill)}
 .blende{position:absolute;inset:0;z-index:19;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .35s}.blende.an{opacity:1;pointer-events:auto}
 .blatt{position:absolute;z-index:20;left:0;right:0;bottom:0;margin:auto;max-width:620px;height:calc(100% - var(--so) - 14px);background:var(--grund);border-radius:30px 30px 0 0;overflow:hidden;transform:translateY(105%);visibility:hidden;transition:transform .5s var(--feder),visibility 0s .5s}.blatt.an{transform:none;visibility:visible;transition:transform .5s var(--feder)}.blatt.zieht{transition:none}
@@ -113,6 +81,10 @@ form{display:flex;gap:10px;margin-top:12px}form input{flex:1;height:50px;border:
 .bild{height:clamp(230px,66vw,330px);display:grid;place-items:center;padding:34px 26px 20px}.bild img{max-width:100%;max-height:100%;filter:drop-shadow(0 14px 16px rgba(0,0,0,.25))}
 .k{padding:20px 16px 0;display:grid;gap:14px}.k h2{font-size:30px;line-height:1.1;letter-spacing:-.02em;padding:0 4px}.k .lat{font-style:italic;color:var(--mute);font-size:17px;padding:4px 4px 0}
 .warn{display:flex;gap:12px;border-radius:20px;padding:14px 16px;background:light-dark(#FFE5E5,#4A1518);color:light-dark(#8F0010,#FFC9C6);font-weight:500}.warn.leicht{background:light-dark(#FFF1D6,#45300A);color:light-dark(#6E4300,#FFDF9E)}.warn .i{margin-top:1px}
+.gef{border-radius:22px;overflow:hidden;background:var(--card)}.gef header{display:flex;align-items:center;gap:12px;padding:14px 16px;color:#fff;background:light-dark(#B25000,#9A4600)}.gef.s2 header{background:light-dark(#C9280F,#B3230D)}.gef.s3 header{background:light-dark(#A3001C,#A3001C)}
+.gef header div{flex:1}.gef header b{display:block;font-size:19px;line-height:1.2}.gef header div span{font-size:15px;font-weight:500}.stufe{display:flex;gap:4px}.stufe i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.32)}.stufe i.v{background:#fff}
+.gt{padding:14px 18px 0}.gt h3{font-size:15px;font-weight:600;color:var(--mute);margin-bottom:4px}.gt p{line-height:1.42}.gt ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:11px;margin-top:6px}.gt li{counter-increment:n;display:grid;grid-template-columns:28px minmax(0,1fr);gap:11px;line-height:1.38}.gt li::before{content:counter(n);width:28px;height:28px;border-radius:50%;background:var(--fill);font-weight:700;font-size:15px;display:grid;place-items:center}
+.ruf{display:flex;align-items:center;gap:13px;margin:16px 14px 14px;padding:12px 16px;border-radius:18px;background:light-dark(#FFE5E5,#4A1518);color:light-dark(#8F0010,#FFC9C6);text-decoration:none;min-height:60px}.ruf b{display:block;font-size:18px}.ruf small{font-size:14px;line-height:1.3;display:block}
 .werte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.werte div{background:var(--card);border-radius:18px;padding:12px 14px}.werte dt{font-size:13px;color:var(--mute);font-weight:500}.werte dd{font-size:18px;font-weight:600;line-height:1.2;margin-top:2px}
 .punkte{display:inline-flex;gap:4px;margin-left:6px;vertical-align:2px}.punkte i{width:8px;height:8px;border-radius:50%;background:var(--fill)}.punkte i.v{background:var(--gruen)}
 .abs{background:var(--card);border-radius:20px;padding:16px 18px}.abs h3{font-size:15px;color:var(--mute);font-weight:600;margin-bottom:5px}.abs p{line-height:1.42}
@@ -123,15 +95,24 @@ form{display:flex;gap:10px;margin-top:12px}form input{flex:1;height:50px;border:
 .unten::before{content:'';position:absolute;inset:-34px -16px -60px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,var(--grund) 55%)}
 .zurueck{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex:none}
 </style>
+<style>
+.lade{position:absolute;inset:0;z-index:40;display:grid;place-content:center;justify-items:center;gap:10px;padding:32px;text-align:center;color:#fff;background:linear-gradient(#2BB3D6,#0F7DB5 40%,#0A3A72);transition:opacity .5s}.lade.weg{opacity:0;pointer-events:none}
+.lade img{width:min(56vw,230px);height:auto;margin-bottom:14px;filter:drop-shadow(0 16px 20px rgba(3,24,46,.4));animation:wipp 3s ease-in-out infinite alternate}@keyframes wipp{from{transform:translateY(-6px) rotate(-1deg)}to{transform:translateY(6px) rotate(1.500deg)}}
+.lade h2{font-size:24px;letter-spacing:-.02em}.lade p{font-size:16px;font-weight:500;max-width:30ch;font-variant-numeric:tabular-nums}.balken{width:min(64vw,260px);height:8px;border-radius:4px;background:rgba(255,255,255,.28);overflow:hidden;margin:8px 0 4px}.balken i{display:block;height:100%;width:0;border-radius:4px;background:#fff;transition:width .25s}
+.lade button{min-height:48px;border-radius:24px;padding:0 24px;background:#fff;color:#0A4F8A;font-weight:600;margin-top:10px}
+</style>
+<div class="lade" id="lade" role="status"><img src="img/pfauen.webp" alt="" width="230" height="165"><h2 id="l-t">Die Fische kommen angeschwommen</h2><div class="balken"><i id="l-b"></i></div><p id="l-p">Einen Moment</p><button id="l-k" hidden>Trotzdem öffnen</button></div>
 <nav class="leiste glas" id="leiste" aria-label="Bereiche">
 <button data-v="fische" aria-current="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 9-6 13-2l5-3v10l-5-3c-4 4-10 3-13-2z"/><path d="M7.500 11h.01"/></svg>Fische</button>
 <button data-v="riff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8c2.500 0 2.500 2 5 2s2.500-2 5-2 2.500 2 5 2 2.500-2 5-2M2 15c2.500 0 2.500 2 5 2s2.500-2 5-2 2.500 2 5 2 2.500-2 5-2"/></svg>Mein Riff</button>
-<button data-v="log"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6M9 11h4"/></svg>Logbuch</button>
 </nav>
 <div class="blende" id="blende"></div>
 <section class="blatt" id="blatt" role="dialog" aria-modal="true" aria-labelledby="k-n" inert><span class="griff"></span><button class="x glas" id="k-x" aria-label="Schließen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div class="innen" id="innen"><div class="bild" id="k-t"><img id="k-b" alt=""></div><div class="k"><div><h2 id="k-n"></h2><p class="lat" id="k-l"></p></div>
 <div class="warn" id="k-w"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 17H2zM12 10v4M12 17h.01"/></svg><p></p></div>
+<section class="gef" id="k-gf" aria-label="Gefahr"><header><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 17H2zM12 10v4M12 17h.01"/></svg><div><b id="g-a"></b><span id="g-s"></span></div><span class="stufe" id="g-p" aria-hidden="true"></span></header>
+<div class="gt"><h3>Warum ist er gefährlich?</h3><p id="g-w"></p></div><div class="gt"><h3>So vorsichtig musst du sein</h3><p id="g-v"></p></div><div class="gt"><h3 id="g-h">Wenn es doch passiert</h3><ol id="g-t"></ol></div>
+<a class="ruf" href="tel:123"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span><b>Krankenwagen: 123</b><small>Sofort rufen bei Atemnot, Schwindel, Ohnmacht oder starker Schwellung</small></span></a></section>
 <dl class="werte"><div><dt>Länge</dt><dd id="k-g"></dd></div><div><dt>Chance</dt><dd id="k-h"></dd></div><div><dt>Tiefe</dt><dd id="k-ti"></dd></div><div><dt>Unterwegs</dt><dd id="k-ak"></dd></div></dl>
 <div class="abs"><h3>Daran erkennst du ihn</h3><p id="k-er"></p></div><div class="abs"><h3>Hier findest du ihn</h3><p id="k-wo"></p></div><div class="abs wuss"><h3>Wusstest du?</h3><p id="k-wu"></p></div><div class="abs"><h3>Das frisst er</h3><p id="k-fr"></p></div>
 <div class="abs"><h3>Größenvergleich</h3><div class="mass" id="k-m"></div></div>
@@ -154,25 +135,20 @@ try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.f&&x.e)S=x}catch(e){}
 const da=id=>!!(S.f[id]&&S.f[id].s),anz=()=>F.filter(f=>da(f.id)).length,rang=n=>RANG.filter(r=>n>=r[0]).pop()[1];
 const bild=(f,c)=>{const i=el('img',c);i.src='img/'+f.id+'.webp';i.alt=f.n;i.draggable=false;i.decoding='async';return i};
 
-function kachel(f){const k=el('button','kachel'),q=el('span','ton '+ton(f)),t=el('span','t'),b=bild(f);b.loading='lazy';b.alt='';q.append(b);t.append(el('strong','',f.n),f.g>1?el('small','g','Vorsicht, gefährlich'):el('small','',da(f.id)?'Gesehen am '+kurz(S.f[f.id].d):'Chance: '+CHANCE[f.h]));k.append(q,t);
+function kachel(f){const k=el('button','kachel'),q=el('span','ton '+ton(f)),t=el('span','t'),b=bild(f);b.loading='lazy';b.alt='';q.append(b);t.append(el('strong','',f.n),f.g>0?el('small','g',(da(f.id)?'Gesehen · ':'')+GEFAHR[f.id][0]):el('small','',da(f.id)?'Gesehen am '+kurz(S.f[f.id].d):'Chance: '+CHANCE[f.h]));k.append(q,t);
 if(da(f.id)){const h=el('span','haken'+(neu===f.id?' neu':''));h.innerHTML=HAK;k.append(h);k.setAttribute('aria-label',f.n+', gesehen')}k.onclick=()=>zeig(f);return k}
 function tafeln(){const z=$('tafeln'),s=$('suche').value.trim().toLowerCase();z.replaceChildren();
-const passt=f=>(filter==='alle'||(filter==='leicht'&&f.h===3)||(filter==='offen'&&!da(f.id))||(filter==='da'&&da(f.id))||(filter==='gift'&&f.g>0))&&(!s||s.split(/\s+/).every(w=>(f.n+' '+f.l+' '+f.er+' '+f.wo+' '+GRUPPEN[f.gr]).toLowerCase().includes(w)));
+const passt=f=>(filter==='alle'||(filter==='leicht'&&f.h===3)||(filter==='offen'&&!da(f.id))||(filter==='da'&&da(f.id))||(filter==='gift'&&f.g>0))&&(!s||s.split(/\s+/).every(w=>(f.n+' '+f.l+' '+(GEFAHR[f.id]?GEFAHR[f.id][0]+' gefährlich ':'')+f.er+' '+f.wo+' '+GRUPPEN[f.gr]).toLowerCase().includes(w)));
 let n=0;for(const g in GRUPPEN){const l=F.filter(f=>f.gr===g&&passt(f));if(!l.length)continue;n+=l.length;const a=el('div','abt'),all=F.filter(f=>f.gr===g);a.append(el('h2','',GRUPPEN[g]),el('span','',all.filter(f=>da(f.id)).length+' von '+all.length));const r=el('div','gitter');r.append(...l.map(kachel));z.append(a,r)}
 if(!n)z.append(el('p','leer',s?'Kein Fisch gefunden. Versuch es mit einer Farbe, zum Beispiel „gelb“.':filter==='da'?'Noch kein Fisch abgehakt. Ab ins Wasser!':filter==='offen'?'Du hast alle gefunden!':'Hier ist nichts.'))}
-const tagfisch=()=>{const l=F.filter(f=>f.h===3&&f.g<2),d=new Date();return l[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)*7%l.length]};
-function kopf(){const n=anz(),f=tagfisch();document.querySelectorAll('.ring .b').forEach(c=>{c.style.strokeDashoffset=144.5*(1-n/ZAHL);c.style.opacity=n?1:0});$('zahl').textContent=$('zahl2').textContent=n;$('ring').setAttribute('aria-label',n+' von '+ZAHL+' Fischen gesehen');
-$('datum').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});$('t-b').src='img/'+f.id+'.webp';$('t-n').textContent=f.n;$('t-s').textContent=da(f.id)?'Schon gesehen':f.wo.split('.')[0]+'.';$('tag').onclick=()=>zeig(f)}
+function kopf(){const n=anz();document.querySelectorAll('.ring .b').forEach(c=>{c.style.strokeDashoffset=144.5*(1-n/ZAHL);c.style.opacity=n?1:0});$('zahl').textContent=n;$('ring').setAttribute('aria-label',n+' von '+ZAHL+' Fischen gesehen');$('stand').textContent=n+' von '+ZAHL+' gesehen · '+rang(n);
+$('sicher').textContent=sync?'Deine Funde sind auf diesem Gerät und in diesem Claude-Konto gesichert.':'Deine Funde sind auf diesem Gerät gespeichert.'+(offline?' Die App läuft auch ohne Internet.':' Für unterwegs wird noch geladen, bleib kurz online.')}
 function riff(){const b=$('becken');b.replaceChildren();const h=b.clientHeight||innerHeight,w=b.clientWidth||innerWidth,oben=132,raum=h-oben-250,G=f=>Math.min((.17+Math.min(.33,Math.sqrt(f.cm)/38))*w,(.17+Math.min(.33,Math.sqrt(f.cm)/38))*620);
 const ges=F.filter(f=>da(f.id)).sort((a,c)=>(S.f[c.id].z||0)-(S.f[a.id].z||0)).slice(0,22),off=F.filter(f=>!da(f.id)&&f.id!=='nadel').filter((f,i)=>i%4===0).slice(0,Math.max(0,14-ges.length/2));
 off.forEach((f,i)=>{const s=bild(f,'schatten');s.alt='';s.style.cssText=`width:${G(f)*.55}px;left:${(i*37)%80}%;top:${oben+((i*5)%14)/13*raum}px`;b.append(s)});
 ges.forEach((f,i)=>{const k=el('button','schw'),s=el('span'),m=el('em');k.setAttribute('aria-label',f.n);const d=26+(i*11)%22;k.style.cssText=`width:${G(f)}px;top:${oben+((i*7)%22)/21*raum}px;--d:${d}s;--v:-${(i*17)%d}s;--b:${f.b};--x:${(i*31)%64}%`;m.append(bild(f));s.append(m);k.append(s);k.onclick=()=>zeig(f);b.append(k)});
 const n=anz();$('rtext').textContent=n===0?'Noch sind hier nur Schatten. Hak einen Fisch ab, dann schwimmt er hier.':n===1?'Ein Fisch schwimmt schon hier.':n>22?`${n} Fische hast du gefunden. Die letzten 22 schwimmen hier.`:`${n} Fische schwimmen schon hier.`}
-function log(){const n=anz(),E=Object.entries(S.e).filter(x=>x[1].s).sort((a,b)=>b[0]<a[0]?-1:1),nx=RANG.find(r=>r[0]>n);$('r-n').textContent=rang(n);$('r-t').textContent=nx?`Noch ${nx[0]-n} ${nx[0]-n===1?'Fisch':'Fische'} bis „${nx[1]}“`:'Du hast alle gefunden!';
-const l=$('liste'),g=F.filter(f=>da(f.id)).sort((a,b)=>(S.f[b.id].z||0)-(S.f[a.id].z||0));l.replaceChildren(...g.map(f=>{const li=el('li'),q=el('button','zeile'),m=el('span','m ton '+ton(f)),t=el('span','t');m.append(bild(f));t.append(el('b','',f.n),el('small','',kurz(S.f[f.id].d)+(S.f[f.id].o?' · '+S.f[f.id].o:'')));q.append(m,t);q.onclick=()=>zeig(f);li.append(q);return li}));if(!g.length)l.append(el('li','nix','Hier stehen bald deine Fische.'));
-const e=$('eigene');e.replaceChildren(...E.map(([id,x])=>{const li=el('li'),q=el('div','zeile'),t=el('span','t'),k=el('button','weg');t.append(el('b','',x.n),el('small','',kurz(x.d)));k.setAttribute('aria-label',x.n+' löschen');k.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';k.onclick=()=>{S.e[id]={...x,s:0,t:Date.now()};sichern()};q.append(t,k);li.append(q);return li}));if(!E.length)e.append(el('li','nix','Noch nichts eingetragen.'));
-$('sicher').textContent=sync?'Deine Funde sind auf diesem Gerät und in diesem Claude-Konto gesichert.':'Deine Funde sind auf diesem Gerät gespeichert.'+(offline?' Die App läuft auch ohne Internet.':' Für unterwegs wird noch geladen, bleib kurz online.')}
-function alles(){kopf();tafeln();riff();log();neu=null}
+function alles(){kopf();tafeln();riff();neu=null}
 const koralle=()=>{const s=$('koralle'),w=s.clientWidth||360,h=s.clientHeight||700;let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;const L=[[],[],[],[]];
 const ast=(x,y,a,l,d,k)=>{const X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;L[k].push([x,y,X,Y,d]);if(d>1){ast(X,Y,a-.25-R()*.4,l*(.7+R()*.15),d-1,k);ast(X,Y,a+.25+R()*.4,l*(.7+R()*.15),d-1,k)}};
 const n=Math.max(5,Math.round(w/72));for(let i=0;i<=n;i++)ast(i*w/n+R()*24-12,h-84,-1.57+R()*.3-.15,22+R()*30,6,i%4);const C=['#FF6B5E','#FFB340','#C85BD6','#FF7FA8'];
@@ -181,14 +157,14 @@ let o='';L.forEach((q,k)=>{for(let d=6;d>0;d--)o+=`<path d="${q.filter(z=>z[4]==
 let doc=null,bereit=false,laeuft=false,wieder=false;
 const lokal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const misch=x=>{let anders=false;for(const k of['f','e'])for(const[i,v]of Object.entries((x&&x[k])||{}))if(!S[k][i]||(v.t||0)>(S[k][i].t||0)){S[k][i]={...v};anders=true}return anders};
-async function hoch(){if(!doc||!bereit)return;if(laeuft){wieder=true;return}laeuft=true;try{await doc.set(JSON.parse(JSON.stringify(S)));sync=1}catch(e){sync=0}laeuft=false;log();if(wieder){wieder=false;hoch()}}
+async function hoch(){if(!doc||!bereit)return;if(laeuft){wieder=true;return}laeuft=true;try{await doc.set(JSON.parse(JSON.stringify(S)));sync=1}catch(e){sync=0}laeuft=false;kopf();if(wieder){wieder=false;hoch()}}
 function sichern(){lokal();alles();hoch()}
 (async()=>{try{const db=window.claude&&claude.use?await claude.use('db'):null;if(!db)return;doc=db.doc('riff/logbuch');
 doc.onSnapshot(s=>{const x=s.exists?s.data():null;if(misch(x)){lokal();alles()}
-if(s.metadata&&s.metadata.fromCache)return;const erst=!bereit;bereit=true;if(erst){const mehr=['f','e'].some(k=>Object.entries(S[k]).some(([i,v])=>!(x&&x[k]&&x[k][i])||(v.t||0)>(x[k][i].t||0)));if(mehr)hoch();else{sync=1;log()}}},()=>{sync=0;log()})}catch(e){}})();
+if(s.metadata&&s.metadata.fromCache)return;const erst=!bereit;bereit=true;if(erst){const mehr=['f','e'].some(k=>Object.entries(S[k]).some(([i,v])=>!(x&&x[k]&&x[k][i])||(v.t||0)>(x[k][i].t||0)));if(mehr)hoch();else{sync=1;kopf()}}},()=>{sync=0;kopf()})}catch(e){}})();
 
 const B=$('blatt'),I=$('innen');let zurueck=null;
-function zeig(f){offen=f;zurueck=document.activeElement;$('k-t').className='bild ton '+ton(f);$('k-b').src='img/'+f.id+'.webp';$('k-b').alt=f.n+', alte Farbtafel';$('k-n').textContent=f.n;$('k-l').textContent=f.l;const w=$('k-w');w.hidden=!f.w;w.className='warn'+(f.g>1?'':' leicht');w.querySelector('p').textContent=f.w;
+function zeig(f){offen=f;zurueck=document.activeElement;$('k-t').className='bild ton '+ton(f);$('k-b').src='img/'+f.id+'.webp';$('k-b').alt=f.n+', alte Farbtafel';$('k-n').textContent=f.n;$('k-l').textContent=f.l;const w=$('k-w');const G=GEFAHR[f.id];w.hidden=!f.w||!!G;$('k-gf').hidden=!G;if(G){$('k-gf').className='gef s'+G[1];$('g-a').textContent=G[0];$('g-s').textContent=['','Abstand halten','Sehr vorsichtig sein','Lebensgefährlich'][G[1]];$('g-p').replaceChildren(...[1,2,3].map(i=>el('i',i<=G[1]?'v':'')));$('g-w').textContent=G[2];$('g-v').textContent=G[3];$('g-t').replaceChildren(...HILFE[G[4]].map(x=>{const l=el('li');l.append(el('span','',x));return l}))}w.className='warn'+(f.g>1?'':' leicht');w.querySelector('p').textContent=f.w;
 $('k-g').textContent=f.id==='rochen'?'35 cm breit':'bis '+(f.cm>=100?(f.cm/100).toLocaleString('de-DE')+' m':f.cm+' cm');const h=$('k-h');h.textContent=CHANCE[f.h];const p=el('span','punkte');for(let i=1;i<4;i++)p.append(el('i',i<=f.h?'v':''));h.append(p);$('k-ti').textContent=f.ti;$('k-ak').textContent=f.ak;
 $('k-er').textContent=f.er;$('k-wo').textContent=f.wo;$('k-wu').textContent=f.wu;$('k-fr').textContent=f.fr[0].toUpperCase()+f.fr.slice(1)+'.';
 const v=f.cm<=60?['Schwimmflosse',50]:['Erwachsener',180],mx=Math.max(f.cm,v[1]);$('k-m').replaceChildren(...[[f.n,f.cm],v].map(([t,c])=>{const d=el('div'),i=el('i');i.style.width=c/mx*100+'%';d.append(el('span','',t+', '+(c>=100?(c/100).toLocaleString('de-DE')+' m':c+' cm')),i);return d}));
@@ -205,12 +181,22 @@ $('k-weg').onclick=()=>{S.f[offen.id]={...S.f[offen.id],s:0,t:Date.now()};sicher
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;[...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x===b));tafeln()};
 $('suche').oninput=tafeln;$('suche').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('leiste').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=$('v-'+b.dataset.v);if(v.classList.contains('an'))v.scrollTo({top:0,behavior:'smooth'});document.querySelectorAll('.view').forEach(x=>x.classList.toggle('an',x===v));[...$('leiste').children].forEach(x=>x===b?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'))};
-$('form').onsubmit=e=>{e.preventDefault();const n=$('neu').value.trim();if(!n)return;const t=Date.now();S.e['e'+t]={n,d:heute(),s:1,t};$('neu').value='';$('neu').blur();sichern()};
-const h=window.claude&&claude.hot;if(h&&h.snapshot)h.snapshot(()=>({n:$('neu').value}));if(h&&h.ready)h.ready(d=>{if(d&&d.n)$('neu').value=d.n});
-$('v-fische').addEventListener('scroll',e=>{const v=e.target;v.classList.toggle('oben',v.querySelector('.such').offsetTop>v.querySelector('.tag').offsetHeight+110)},{passive:true});
+$('v-fische').addEventListener('scroll',e=>{const v=e.target;v.classList.toggle('oben',v.scrollTop>66)},{passive:true});
 let bt;addEventListener('resize',()=>{clearTimeout(bt);bt=setTimeout(()=>{koralle();riff()},200)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)kopf()});
 koralle();alles();
-if('serviceWorker'in navigator){const vor=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(vor&&!B.classList.contains('an'))location.reload()});navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.onLine)r.update().catch(()=>{})})).catch(()=>{});navigator.serviceWorker.ready.then(()=>{offline=true;log()});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
+/* Beim ersten Öffnen alle Bilder laden, mit Cache wo erlaubt, sonst in den Arbeitsspeicher */
+const BILDER='70f22ce2',halten=[];
+async function laden(){const L=$('lade'),zeit=setTimeout(()=>{$('l-k').hidden=false},15000);let c=null,n=0,fehl=0;$('l-k').onclick=()=>L.classList.add('weg');
+try{c=window.caches?await caches.open('fischbilder-'+BILDER):null}catch(e){}
+const st=()=>{$('l-b').style.width=n/ZAHL*100+'%';$('l-p').textContent=n+' von '+ZAHL+' Bildern geladen'};
+let offenL=F.map(f=>'img/'+f.id+'.webp');if(c){const da=await Promise.all(offenL.map(u=>c.match(u).catch(()=>null)));offenL=offenL.filter((u,i)=>!da[i]);n=ZAHL-offenL.length;if(!offenL.length){clearTimeout(zeit);L.remove();return true}}
+st();const einer=async()=>{while(offenL.length){const u=offenL.shift();let ok=false;for(let v=0;v<3&&!ok;v++){try{if(c){const r=await fetch(u,{cache:'reload'});if(r.ok){await c.put(u,r);ok=true}}else{const i=new Image();i.src=u;await i.decode();halten.push(i);ok=true}}catch(e){await new Promise(r=>setTimeout(r,700))}}if(ok){n++;st()}else fehl++}};
+await Promise.all([1,2,3,4,5,6].map(einer));clearTimeout(zeit);
+if(fehl){$('l-t').textContent='Es fehlen noch Bilder';$('l-p').textContent=n+' von '+ZAHL+' geladen. Geh ins WLAN und öffne die App noch einmal.';$('l-k').hidden=false;return false}
+if(c)for(const k of await caches.keys())if(k.startsWith('fischbilder-')&&k!=='fischbilder-'+BILDER)await caches.delete(k);
+$('l-p').textContent='Alle Bilder sind da!';setTimeout(()=>{L.classList.add('weg');setTimeout(()=>L.remove(),600)},450);return true}
+const fertig=laden();
+if('serviceWorker'in navigator){const vor=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(vor&&!B.classList.contains('an'))location.reload()});navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.onLine)r.update().catch(()=>{})})).catch(()=>{});Promise.all([navigator.serviceWorker.ready,fertig]).then(a=>{offline=a[1];kopf()});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
 }
 </script>
 </body>
