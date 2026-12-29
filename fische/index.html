@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Die Fische von Dahab</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fische Dahab"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0f4a58">
+<style>
+@font-face{font-family:'IM Fell English';font-style:normal;font-weight:400;font-display:swap;src:url(schrift/im-fell-english-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English';font-style:italic;font-weight:400;font-display:swap;src:url(schrift/im-fell-english-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-style:normal;font-weight:400;font-display:swap;src:url(schrift/alegreya-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-style:normal;font-weight:700;font-display:swap;src:url(schrift/alegreya-latin-700-normal.woff2) format('woff2')}
+:root{--papier:#f6efdc;--blatt:#fdf9ec;--tinte:#26221b;--matt:#645a47;--linie:#cdbf9d;--meer:#0f4a58;--tief:#0a3440;--hell:#dff0ea;--siegel:#b3331a;--so:env(safe-area-inset-top,0px);--su:env(safe-area-inset-bottom,0px);--fell:'IM Fell English',Georgia,serif;--feder:cubic-bezier(.32,.72,0,1)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{height:100%;overflow:hidden;-webkit-text-size-adjust:100%}
+body{position:fixed;inset:0;margin:0;overflow:hidden;color-scheme:light;background:var(--papier);color:var(--tinte);font:17px/1.4 Alegreya,Georgia,serif;-webkit-user-select:none;user-select:none}
+h1,h2,h3{font-family:var(--fell);font-weight:400;margin:0;line-height:1.08}
+p{margin:0}button,input{font:inherit;color:inherit}button{touch-action:manipulation;cursor:pointer}
+input{-webkit-user-select:text;user-select:text}
+:focus-visible{outline:3px solid #2b8a9b;outline-offset:2px}
+.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;visibility:hidden;padding-bottom:calc(var(--su) + 104px)}
+.view.an{visibility:visible}
+.wrap{max-width:900px;margin-inline:auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.titel{position:relative;background:var(--meer);color:var(--hell);overflow:hidden;padding:calc(var(--so) + 26px) 0 0}
+.titel h1{font-size:clamp(40px,11vw,68px);max-width:9em;color:#fff}
+.titel .wrap{position:relative;z-index:2}
+.titel svg.w{position:absolute;inset:0;width:100%;height:100%}
+.szene{position:relative;height:clamp(180px,46vw,300px);margin-top:4px}
+.szene img{position:absolute;filter:drop-shadow(0 10px 14px rgba(4,26,33,.45))}
+.szene .a{width:58%;max-width:430px;right:2%;bottom:20px}
+.szene .b{width:34%;max-width:250px;left:3%;top:10px}
+.szene .c{width:30%;max-width:220px;left:8%;bottom:14px}
+.stand{background:var(--tief);color:#fff;position:relative;z-index:2}
+.stand .wrap{display:flex;align-items:center;gap:14px;padding-block:12px}
+.stand b{font:400 30px/1 var(--fell);white-space:nowrap}
+.skala{flex:1;height:10px;border:1px solid #7fb3b6;border-radius:9px;overflow:hidden;padding:1px}
+.skala i{display:block;height:100%;width:0;border-radius:9px;background:#f3a531;transition:width .6s var(--feder)}
+.stand span{font-size:16px;color:var(--hell);white-space:nowrap}
+.wahl{position:sticky;top:0;z-index:5;background:var(--papier);padding:calc(var(--so)*.6 + 10px) 0 10px}
+.wahl .wrap{display:flex;gap:8px}
+.wahl button{flex:1;min-height:44px;border:1px solid var(--tinte);background:none;border-radius:4px;font-size:16px;padding:0 6px}
+.wahl button[aria-pressed=true]{background:var(--tinte);color:var(--blatt)}
+.tafeln{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:14px;padding-top:6px}
+.tafel{position:relative;display:flex;flex-direction:column;text-align:center;border:1px solid var(--tinte);background:var(--blatt);padding:10px 8px 12px;border-radius:2px;outline:1px solid var(--linie);outline-offset:-5px;transition:transform .2s var(--feder)}
+.tafel:active{transform:scale(.97)}
+.tafel small{font:italic 400 14px/1.2 var(--fell);color:var(--matt)}
+.tafel .bild{height:118px;display:grid;place-items:center;padding:6px 4px}
+.tafel .bild img{max-width:100%;max-height:106px;display:block}
+.tafel strong{font:400 20px/1.12 var(--fell);display:grid;place-items:center;min-height:46px}
+.tafel .gift{color:var(--siegel);font-size:15px;font-weight:700;line-height:1.2}
+.tafel .rot{color:var(--siegel)}
+.stempel{position:absolute;right:7px;bottom:60px;width:74px;height:74px;border-radius:50%;border:3px solid var(--siegel);outline:1px solid var(--siegel);outline-offset:-7px;color:var(--siegel);background:rgba(253,249,236,.82);display:grid;place-content:center;text-align:center;font:700 13px/1.15 Alegreya,serif;transform:rotate(-14deg)}
+.stempel.neu{animation:druck .45s var(--feder)}
+@keyframes druck{from{transform:rotate(8deg) scale(2.1);opacity:0}}
+.leer{padding:36px 12px;text-align:center;color:var(--matt);font-size:19px;grid-column:1/-1}
+</style>
+<main class="view an" id="v-fische" aria-label="Fische">
+<header class="titel">
+<svg class="w" aria-hidden="true"></svg>
+<div class="wrap"><h1>Die Fische von Dahab</h1>
+<div class="szene"><img class="b" src="img/fahnchen.webp" alt=""><img class="c" src="img/koffer.webp" alt=""><img class="a" src="img/pfauen.webp" alt="Alter Druck eines Pfauen-Kaiserfischs"></div></div>
+<div class="stand"><div class="wrap"><b id="zahl">0 von 18</b><div class="skala"><i id="balken"></i></div><span id="rang">Landratte</span></div></div>
+</header>
+<div class="wahl"><div class="wrap" id="wahl">
+<button data-f="alle" aria-pressed="true">Alle</button><button data-f="offen" aria-pressed="false">Gesucht</button><button data-f="da" aria-pressed="false">Gesehen</button>
+</div></div>
+<div class="wrap tafeln" id="tafeln"></div>
+</main>
+
+<style>
+#v-riff{overflow:hidden;padding:0;background:var(--meer);color:#fff}
+#v-riff svg{position:absolute;inset:0;width:100%;height:100%}
+.becken{position:absolute;inset:0;overflow:hidden}
+#koralle{pointer-events:none}
+.rkopf{position:absolute;z-index:4;left:0;right:0;top:calc(var(--so) + 20px);pointer-events:none}
+.rkopf h2{font-size:38px}.rkopf p{font-size:18px;color:var(--hell);margin-top:4px;max-width:28ch}
+.schw{position:absolute;left:0;border:0;background:none;padding:6px;animation:hin var(--d) linear infinite;animation-delay:var(--v)}
+.schw span{display:block;animation:dreh var(--d) step-end infinite;animation-delay:var(--v)}
+.schw img{display:block;width:100%;transform:scaleX(var(--b));filter:drop-shadow(0 6px 8px rgba(3,22,28,.4))}
+.schw em{display:block;animation:wipp 3.4s ease-in-out infinite alternate}
+@keyframes hin{0%{transform:translateX(-45vw)}50%{transform:translateX(105vw)}100%{transform:translateX(-45vw)}}
+@keyframes dreh{0%{transform:none}50%{transform:scaleX(-1)}100%{transform:none}}
+@keyframes wipp{to{transform:translateY(12px)}}
+.schatten{position:absolute;opacity:.22;filter:brightness(0);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.schw{left:var(--x)}}
+</style>
+<main class="view" id="v-riff" aria-label="Mein Riff">
+<svg class="w" aria-hidden="true"></svg>
+<div class="becken" id="becken"></div>
+<svg id="koralle" aria-hidden="true"></svg>
+<div class="rkopf"><div class="wrap"><h2>Mein Riff</h2><p id="rtext"></p></div></div>
+</main>
+
+<style>
+.lkopf{background:var(--meer);color:#fff;padding:calc(var(--so) + 26px) 0 20px}
+.lkopf h2{font-size:42px}.lkopf p{color:var(--hell);font-size:18px;margin-top:6px}
+#v-log h3{font-size:27px;margin:28px 0 10px}
+.eintr{list-style:none;margin:0;padding:0;border-top:1px solid var(--tinte)}
+.eintr li{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--linie);min-height:66px;padding:6px 0}
+.eintr .mini{width:76px;height:50px;flex:none;display:grid;place-items:center}
+.eintr .mini img{max-width:100%;max-height:50px}
+.eintr div.t{flex:1}.eintr b{font:400 20px/1.15 var(--fell);display:block}.eintr span{color:var(--matt);font-size:16px}
+.eintr button{border:0;background:none;width:44px;height:44px;color:var(--matt);display:grid;place-items:center}
+.eintr .nix{color:var(--matt);font-size:18px}
+.neu-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:14px}
+.neu-f label{grid-column:1/-1;font-weight:700}
+.neu-f input{min-height:50px;border:1px solid var(--tinte);background:var(--blatt);border-radius:4px;padding:0 14px;font-size:18px}
+.knopf{min-height:50px;border:0;border-radius:4px;background:var(--meer);color:#fff;font-size:18px;font-weight:700;padding:0 20px}
+.knopf:active{opacity:.7}
+.regeln{margin:0;padding:0;list-style:none}
+.regeln li{padding:12px 0;border-top:1px solid var(--linie);font-size:18px}.regeln li b{display:block}
+.fuss{color:var(--matt);font-size:15px;margin-top:26px}
+</style>
+<main class="view" id="v-log" aria-label="Logbuch">
+<header class="lkopf"><div class="wrap"><h2>Logbuch</h2><p id="ltext"></p></div></header>
+<div class="wrap">
+<h3>Gesehen</h3><ul class="eintr" id="liste"></ul>
+<h3>Eigene Entdeckungen</h3><ul class="eintr" id="eigene"></ul>
+<form class="neu-f" id="form"><label for="neu">Etwas gesehen, das keine Tafel hat?</label><input id="neu" maxlength="60" placeholder="Zum Beispiel ein Oktopus" autocomplete="off" enterkeyhint="done"><button class="knopf">Eintragen</button></form>
+<h3>Riffregeln</h3>
+<ul class="regeln">
+<li><b>Nur schauen, nie anfassen.</b>Manche Fische sind giftig, und Korallen sind lebende Tiere.</li>
+<li><b>Nie aufs Riff stellen.</b>Der Steinfisch sieht aus wie ein Stein und ist sehr giftig. Trag Badeschuhe.</li>
+<li><b>Nie allein ins Wasser.</b>Bleib immer in der Nähe von einem Erwachsenen.</li>
+<li><b>Gestochen oder gebissen?</b>Sofort raus und einem Erwachsenen Bescheid sagen. Dann zum Arzt.</li>
+</ul>
+<p class="fuss" id="sicher"></p>
+<p class="fuss" style="margin-top:8px">Bilder: Iconographia Zoologica (Universität Amsterdam), M. E. Bloch 1796, E. Rüppell 1826 bis 1828. Gemeinfrei, über Wikimedia Commons. Freigestellt, der Anemonenfisch ist nachkoloriert.</p>
+</div>
+</main>
+
+<style>
+.leiste{position:absolute;z-index:10;left:0;right:0;bottom:0;display:flex;background:var(--tief);padding:6px 10px calc(var(--su)*.7 + 6px);justify-content:center}
+.leiste button{flex:1;max-width:180px;min-height:56px;border:0;background:none;color:#a9cfcf;display:grid;justify-items:center;align-content:center;gap:2px;font-size:15px;line-height:1.1;border-radius:4px}
+.leiste button[aria-current=true]{color:#fff;background:#17596a}
+.leiste svg,.x svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.blende{position:absolute;inset:0;z-index:19;background:rgba(6,28,35,.6);opacity:0;pointer-events:none;transition:opacity .35s}
+.blende.an{opacity:1;pointer-events:auto}
+.karte{position:absolute;z-index:20;left:0;right:0;bottom:0;margin:auto;max-width:620px;max-height:calc(100% - var(--so) - 20px);overflow-y:auto;overscroll-behavior:contain;background:var(--blatt);border-radius:14px 14px 0 0;transform:translateY(105%);visibility:hidden;transition:transform .42s var(--feder),visibility 0s .42s;padding-bottom:calc(var(--su) + 20px)}
+.karte.an{transform:none;visibility:visible;transition:transform .42s var(--feder)}
+.gross{position:relative;background:var(--meer);height:clamp(200px,58vw,300px);display:grid;place-items:center;overflow:hidden}
+.gross svg.w{position:absolute;inset:0;width:100%;height:100%}
+.gross img{position:relative;max-width:82%;max-height:78%;filter:drop-shadow(0 12px 16px rgba(4,26,33,.5))}
+.x{position:absolute;z-index:2;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--blatt);display:grid;place-items:center}
+.kt{padding:18px 20px 0;display:grid;gap:14px}
+.kt h2{font-size:36px}.kt .lat{font:italic 400 18px/1.2 var(--fell);color:var(--matt);margin-top:4px}
+.warn{background:var(--siegel);color:#fff;padding:12px 14px;border-radius:4px;font-size:18px}
+.kt .txt{font-size:19px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;border-block:1px solid var(--linie);padding:12px 0;margin:0}
+.kv dt{font-weight:700}.kv dd{margin:0}
+.orte{display:flex;flex-wrap:wrap;gap:8px}
+.orte button{min-height:44px;border:1px solid var(--tinte);background:none;border-radius:4px;padding:0 13px;font-size:16px}
+.orte button[aria-pressed=true]{background:var(--tinte);color:var(--blatt)}
+.haupt{width:100%;min-height:58px;font-size:22px;font-family:var(--fell);font-weight:400;background:var(--siegel)}
+.weg{border:0;background:none;color:var(--matt);min-height:44px;text-decoration:underline;font-size:16px}
+</style>
+<nav class="leiste" id="leiste" aria-label="Bereiche">
+<button data-v="fische" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 9-6 13-2l5-3v10l-5-3c-4 4-10 3-13-2z"/><path d="M7.5 11h.01"/></svg>Fische</button>
+<button data-v="riff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9M12 15l-5-4V6M12 13l5-4V4M7 9L4 7M17 7l3-1M12 9V5M5 21h14"/></svg>Mein Riff</button>
+<button data-v="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6M9 11h4"/></svg>Logbuch</button>
+</nav>
+<div class="blende" id="blende"></div>
+<section class="karte" id="karte" role="dialog" aria-modal="true" aria-labelledby="k-n" inert>
+<div class="gross"><svg class="w" aria-hidden="true"></svg><img id="k-b" alt=""><button class="x" id="k-x" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="kt"><div><h2 id="k-n"></h2><p class="lat" id="k-l"></p></div>
+<p class="warn" id="k-w"></p><p class="txt" id="k-t"></p>
+<dl class="kv"><dt>Suchen</dt><dd id="k-s"></dd><dt>Größe</dt><dd id="k-g"></dd></dl>
+<p class="fuss" id="k-v" style="margin:0"></p>
+<div><p style="font-weight:700;margin-bottom:8px">Wo gesehen?</p><div class="orte" id="orte"></div></div>
+<button class="knopf haupt" id="k-ja"></button><button class="weg" id="k-weg">Doch nicht gesehen</button></div>
+</section>
+
+<script>
+{
+const F=[
+['anemone',1,'Anemonenfisch','Amphiprion bicinctus','','Nemos Verwandter vom Roten Meer: gelb-orange mit zwei weißen Streifen. Er wohnt in einer Anemone, die andere Fische brennt. Ihm tut sie nichts.','In Anemonen, oft zu zweit. Er bleibt immer ganz nah dran.','bis 14 cm',1],
+['papagei',-1,'Papageifisch','Scarinae','','Mit seinem Schnabel kratzt er Algen von den Korallen. Aus den zerbissenen Korallen wird feiner Sand.','Überall am Riff. Tauch die Ohren unter: Du kannst ihn knabbern hören.','je nach Art 30 bis 70 cm',1],
+['sohal',1,'Arabischer Doktorfisch','Acanthurus sohal','Hat eine scharfe Klinge am Schwanz. Abstand halten!','Der Chef an der Riffkante. Er verjagt jeden aus seinem Revier, manchmal sogar Schnorchler.','Oben an der Riffkante, wo die Wellen brechen.','bis 40 cm'],
+['fahnchen',-1,'Fähnchen-Falterfisch','Chaetodon auriga','','Der schwarze Fleck hinten sieht aus wie ein Auge. So wissen Räuber nicht, wo vorne ist.','Zwischen den Korallen, oft als Paar.','bis 23 cm'],
+['wimpel',1,'Wimpelfisch','Heniochus intermedius','','Er trägt einen langen weißen Wimpel auf dem Rücken.','Unter Überhängen, allein oder zu zweit.','bis 18 cm',1],
+['pfauen',-1,'Pfauen-Kaiserfisch','Pygoplites diacanthus','','Einer der buntesten Fische am Riff, aber ziemlich scheu.','In Spalten und kleinen Höhlen. Warte kurz, oft kommt er wieder heraus.','bis 25 cm'],
+['naso',1,'Nasendoktorfisch','Naso elegans','Hat scharfe Klingen vor der Schwanzflosse.','Mit den gelben Flossen sieht er aus, als hätte er sich geschminkt.','Über dem Riff, wo Algen wachsen.','bis 45 cm'],
+['picasso',-1,'Picasso-Drückerfisch','Rhinecanthus assasi','','Er heißt so, weil er aussieht wie von einem Maler bemalt. Bei Gefahr klemmt er sich in einer Spalte fest.','Im flachen Wasser über Sand und Steinen.','bis 30 cm',1],
+['koffer',-1,'Kofferfisch','Ostracion cubicum','','Er steckt in einem Panzer aus Knochenplatten. Darum ist er eckig und schwimmt ein bisschen wackelig.','In geschützten Ecken am Riff, meistens allein.','bis 45 cm'],
+['feuer',1,'Rotfeuerfisch','Pterois miles','Giftige Stacheln! Mindestens zwei Meter Abstand.','Er schwebt fast ohne Bewegung. Wenn es dämmert, geht er auf die Jagd.','Unter Überhängen und an Stegen.','bis 35 cm',1],
+['rochen',-1,'Blaupunktrochen','Taeniura lymma','Giftstachel am Schwanz! Nie drauftreten, nie anfassen.','Mit seinen leuchtend blauen Punkten warnt er: Komm mir nicht zu nah.','Auf Sand, oft unter einer Koralle versteckt.','etwa 35 cm breit'],
+['riesendrucker',-1,'Riesendrückerfisch','Balistoides viridescens','Kann kräftig beißen! Greift er an, schwimm zur Seite weg, nicht nach oben.','Er knackt Seeigel und Muscheln. Wenn er brütet, bewacht er sein Nest im Sand.','Über Sandflächen neben dem Riff.','bis 75 cm'],
+['murane',-1,'Muräne','Gymnothorax javanicus','Nie in Löcher fassen!','Sie öffnet und schließt ständig das Maul. Das sieht böse aus, aber so atmet sie.','In Spalten. Meistens schaut nur der Kopf heraus.','Riesenmuräne bis 3 m',1],
+['napoleon',1,'Napoleon-Lippfisch','Cheilinus undulatus','','Ein sanfter Riese mit einer Beule auf der Stirn. Er ist selten geworden und streng geschützt.','An der steilen Riffkante, wo es tief wird.','bis 2,30 m'],
+['barrakuda',1,'Barrakuda','Sphyraena barracuda','Nicht anfassen und nicht füttern.','Er steht still im Wasser wie ein Pfeil und schießt dann blitzschnell los.','Im offenen Wasser vor dem Riff, dicht unter der Oberfläche.','bis 2 m'],
+['igel',1,'Igelfisch','Diodon hystrix','Nicht anfassen und nie ärgern.','Bei Gefahr schluckt er Wasser, bis er rund ist wie ein Ball voller Stacheln.','Tagsüber in Höhlen und unter Überhängen.','bis 90 cm'],
+['arab',1,'Arabischer Kaiserfisch','Pomacanthus maculosus','','Blau mit einem gelben Fleck an der Seite, der aussieht wie eine Landkarte.','An Korallen und Stegen. Er ist oft neugierig.','bis 50 cm'],
+['riesenfalter',1,'Riesen-Falterfisch','Chaetodon lineolatus','','Der größte aller Falterfische. Er trägt eine schwarze Augenbinde.','Meist zu zweit am Riff unterwegs.','bis 30 cm']
+].map((a,i)=>({id:a[0],b:a[1],n:a[2],l:a[3],w:a[4],t:a[5],s:a[6],g:a[7],v:a[8],nr:'I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII'.split(' ')[i]}));
+const ORTE=['Hausriff','Lighthouse','Eel Garden','The Islands','Blue Hole','Woanders'];
+const RANG=[[0,'Landratte'],[1,'Schnorchler'],[5,'Riffkenner'],[10,'Fischforscher'],[15,'Riffprofi'],[18,'Meister des Riffs']];
+const $=i=>document.getElementById(i),KEY='fische-dahab-1';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const heute=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const kurz=s=>{const p=String(s||'').split('-');return p.length===3?+p[2]+'.'+ +p[1]+'.':''};
+let S={f:{},e:{}},filter='alle',offen=null,ort='Hausriff',neu=null,sync=0,offline=false;
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.f&&x.e)S=x}catch(e){}
+const da=id=>!!(S.f[id]&&S.f[id].s);
+const anz=()=>F.filter(f=>da(f.id)).length;
+const rang=n=>RANG.filter(r=>n>=r[0]).pop()[1];
+
+/* Wellen wie im Kupferstich */
+const wellen=()=>document.querySelectorAll('svg.w').forEach(s=>{const w=Math.max(s.clientWidth,320),h=Math.max(s.clientHeight,200);let p='';
+for(let y=14,r=0;y<h;y+=15+r*.5,r++){for(let x=(r*53)%70-70;x<w;x+=96+(r*17)%40){const l=34+(r*29+x*3)%36;p+=`M${x} ${y}q${l/4} -5 ${l/2} 0t${l/2} 0`}}
+s.innerHTML=`<path d="${p}" fill="none" stroke="#5fa3a8" stroke-opacity=".34" stroke-width="1.2" stroke-linecap="round"/>`});
+const koralle=()=>{const s=$('koralle'),w=s.clientWidth||360,h=s.clientHeight||700;let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;const L=[[],[],[]];
+const ast=(x,y,a,l,d,k)=>{const X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;L[k].push([x,y,X,Y,d]);if(d>1){ast(X,Y,a-.25-R()*.4,l*(.7+R()*.15),d-1,k);ast(X,Y,a+.25+R()*.4,l*(.7+R()*.15),d-1,k)}};
+const n=Math.max(4,Math.round(w/95));for(let i=0;i<=n;i++){ast(i*w/n+R()*20-10,h-66,-1.57+R()*.3-.15,24+R()*26,6,i%3)}
+const C=['#d9694a','#e8b04e','#7d4a5c'];let o=`<path d="M0 ${h}V${h-78}q${w*.12} -26 ${w*.27} -6t${w*.3} -4t${w*.43} -2V${h}z" fill="#0a3440"/>`;
+L.forEach((q,k)=>{for(let d=6;d>0;d--)o+=`<path d="${q.filter(z=>z[4]===d).map(z=>`M${z[0].toFixed(1)} ${z[1].toFixed(1)}L${z[2].toFixed(1)} ${z[3].toFixed(1)}`).join('')}" stroke="${C[k]}" stroke-width="${d*1.5+1}" stroke-linecap="round" fill="none"/>`});s.innerHTML=o};
+
+const bild=(f,c)=>{const i=el('img',c);i.src='img/'+f.id+'.webp';i.alt=f.n;i.draggable=false;return i};
+function tafeln(){const b=$('tafeln');b.replaceChildren();const l=F.filter(f=>filter==='alle'||(filter==='da')===da(f.id));
+l.forEach(f=>{const k=el('button','tafel');k.append(el('small','','Tafel '+f.nr));const q=el('span','bild');q.append(bild(f));k.append(q,el('strong','',f.n));
+if(f.w&&['feuer','rochen'].includes(f.id))k.append(el('span','gift','Giftig'));
+if(da(f.id)){const s=el('span','stempel'+(neu===f.id?' neu':''));s.append(el('span','','Gesehen'),el('span','',kurz(S.f[f.id].d)));k.append(s)}
+k.onclick=()=>zeig(f);b.append(k)});
+if(!l.length)b.append(el('p','leer',filter==='da'?'Noch kein Fisch gestempelt. Ab ins Wasser!':'Alle 18 gefunden. Du bist Meister des Riffs!'))}
+function riff(){const b=$('becken');b.replaceChildren();const h=b.clientHeight||innerHeight,w=b.clientWidth||innerWidth,G={napoleon:.5,barrakuda:.5,murane:.46,riesendrucker:.4,rochen:.42,anemone:.22,wimpel:.25,fahnchen:.27,riesenfalter:.29,pfauen:.29,picasso:.3};
+const oben=130,raum=h-oben-250;
+F.forEach((f,i)=>{const g=Math.min((G[f.id]||.33)*w,(G[f.id]||.33)*560),y=oben+((i*7)%18)/17*raum;
+if(!da(f.id)){const s=bild(f,'schatten');s.alt='';s.style.cssText=`width:${g*.6}px;left:${(i*37)%78}%;top:${y}px`;b.append(s);return}
+const k=el('button','schw'),s=el('span'),m=el('em');k.setAttribute('aria-label',f.n);const d=26+(i*11)%22;k.style.cssText=`width:${g}px;top:${y}px;--d:${d}s;--v:-${(i*17)%d}s;--b:${f.b};--x:${(i*31)%64}%`;m.append(bild(f));s.append(m);k.append(s);k.onclick=()=>zeig(f);b.append(k)});
+const n=anz();$('rtext').textContent=n===0?'Noch sind alle nur Schatten. Stempel einen Fisch, dann schwimmt er hier.':n===18?'Alle 18 sind da!':n===1?'Ein Fisch schwimmt schon. 17 Schatten warten noch.':n===17?'17 Fische schwimmen schon. Ein Schatten wartet noch.':`${n} Fische schwimmen schon. ${18-n} Schatten warten noch.`}
+function log(){const n=anz(),E=Object.entries(S.e).filter(x=>x[1].s).sort((a,b)=>b[0]<a[0]?-1:1);
+$('ltext').textContent=`${rang(n)} · ${n} von 18 Tafeln`+(E.length?` · ${E.length} eigene`:'');
+const l=$('liste');l.replaceChildren();const g=F.filter(f=>da(f.id)).sort((a,b)=>(S.f[b.id].z||0)-(S.f[a.id].z||0));
+g.forEach(f=>{const q=el('li'),m=el('div','mini'),t=el('div','t');m.append(bild(f));t.append(el('b','',f.n),el('span','',kurz(S.f[f.id].d)+' '+(S.f[f.id].o||'')));q.append(m,t);q.onclick=()=>zeig(f);l.append(q)});
+if(!g.length)l.append(el('li','nix','Hier stehen bald deine Fische.'));
+const e=$('eigene');e.replaceChildren();E.forEach(([id,x])=>{const q=el('li'),t=el('div','t'),k=el('button');t.append(el('b','',x.n),el('span','',kurz(x.d)));k.setAttribute('aria-label',x.n+' löschen');k.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';k.onclick=()=>{S.e[id]={...x,s:0,t:Date.now()};sichern()};q.append(t,k);e.append(q)});
+if(!E.length)e.append(el('li','nix','Noch nichts eingetragen.'));
+$('sicher').textContent=sync?'Deine Stempel sind auf diesem Gerät und in diesem Claude-Konto gesichert.':'Deine Stempel sind auf diesem Gerät gespeichert.'+(offline?' Die App läuft jetzt auch ohne Internet.':' Für unterwegs wird noch geladen, bleib kurz online.')}
+function alles(){const n=anz();$('zahl').textContent=n+' von 18';$('balken').style.width=n/18*100+'%';$('rang').textContent=rang(n);tafeln();riff();log();neu=null}
+
+/* Speichern: sofort auf dem Gerät, dazu im Konto, sobald es erreichbar ist */
+let doc=null,bereit=false,laeuft=false,wieder=false;
+const lokal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const misch=x=>{let anders=false;for(const k of['f','e'])for(const[i,v]of Object.entries((x&&x[k])||{}))if(!S[k][i]||(v.t||0)>(S[k][i].t||0)){S[k][i]={...v};anders=true}return anders};
+async function hoch(){if(!doc||!bereit)return;if(laeuft){wieder=true;return}laeuft=true;try{await doc.set(JSON.parse(JSON.stringify(S)));sync=1}catch(e){sync=0}laeuft=false;log();if(wieder){wieder=false;hoch()}}
+function sichern(){lokal();alles();hoch()}
+(async()=>{try{const db=window.claude&&claude.use?await claude.use('db'):null;if(!db)return;doc=db.doc('riff/logbuch');
+doc.onSnapshot(s=>{const x=s.exists?s.data():null;if(misch(x)){lokal();alles()}
+if(s.metadata&&s.metadata.fromCache)return;const erst=!bereit;bereit=true;if(erst){const mehr=['f','e'].some(k=>Object.entries(S[k]).some(([i,v])=>!(x&&x[k]&&x[k][i])||(v.t||0)>(x[k][i].t||0)));if(mehr)hoch();else{sync=1;log()}}},()=>{sync=0;log()})}catch(e){}})();
+
+/* Karte */
+let zurueck=null;
+function zeig(f){offen=f;zurueck=document.activeElement;$('k-b').src='img/'+f.id+'.webp';$('k-b').alt='Alter Druck: '+f.n;$('k-n').textContent=f.n;$('k-l').textContent=f.l;$('k-w').textContent=f.w;$('k-w').hidden=!f.w;$('k-t').textContent=f.t;$('k-s').textContent=f.s;$('k-g').textContent=f.g;
+$('k-v').textContent=f.v?(f.id==='anemone'?'Das alte Bild zeigt einen nahen Verwandten und ist nachkoloriert.':'Das alte Bild zeigt einen nahen Verwandten. Dein Fisch kann etwas anders aussehen.'):'';$('k-v').hidden=!f.v;
+if(da(f.id)&&S.f[f.id].o)ort=S.f[f.id].o;knoepfe();$('karte').scrollTop=0;$('karte').inert=false;$('karte').classList.add('an');$('blende').classList.add('an');$('k-x').focus({preventScroll:true})}
+function knoepfe(){const j=da(offen.id);$('k-ja').textContent=j?'Fertig':'Gesehen! Stempel drauf';$('k-weg').hidden=!j;
+$('orte').replaceChildren(...ORTE.map(o=>{const b=el('button','',o);b.setAttribute('aria-pressed',o===ort);b.onclick=()=>{ort=o;if(da(offen.id)){S.f[offen.id]={...S.f[offen.id],o,t:Date.now()};sichern()}knoepfe()};return b}))}
+function zu(){$('karte').classList.remove('an');$('blende').classList.remove('an');$('karte').inert=true;if(zurueck&&zurueck.isConnected)zurueck.focus({preventScroll:true})}
+$('k-x').onclick=$('blende').onclick=zu;addEventListener('keydown',e=>{if(e.key==='Escape'&&$('karte').classList.contains('an'))zu()});
+$('k-ja').onclick=()=>{if(!da(offen.id)){const t=Date.now();S.f[offen.id]={s:1,d:heute(),o:ort,z:t,t};neu=offen.id;sichern()}zu()};
+$('k-weg').onclick=()=>{S.f[offen.id]={...S.f[offen.id],s:0,t:Date.now()};sichern();zu()};
+$('wahl').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;[...$('wahl').children].forEach(x=>x.setAttribute('aria-pressed',x===b));tafeln()};
+$('leiste').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('an',v.id==='v-'+b.dataset.v));[...$('leiste').children].forEach(x=>x===b?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'))};
+$('form').onsubmit=e=>{e.preventDefault();const n=$('neu').value.trim();if(!n)return;const t=Date.now();S.e['e'+t]={n,d:heute(),s:1,t};$('neu').value='';$('neu').blur();sichern()};
+const h=window.claude&&claude.hot;if(h&&h.snapshot)h.snapshot(()=>({n:$('neu').value}));if(h&&h.ready)h.ready(d=>{if(d&&d.n)$('neu').value=d.n});
+let bt;addEventListener('resize',()=>{clearTimeout(bt);bt=setTimeout(()=>{wellen();koralle();riff()},200)});
+wellen();koralle();alles();
+if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});navigator.serviceWorker.ready.then(()=>{offline=true;log()});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
+}
+</script>
+</body>
+</html>
